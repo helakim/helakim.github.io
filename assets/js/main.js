@@ -15,7 +15,7 @@
   const markMissing = () => { img.remove(); document.getElementById('home').classList.add('noimg'); };
   if (img.complete && img.naturalWidth === 0) markMissing(); else img.addEventListener('error', markMissing);
 
-  // 프로젝트 3×3 — 디테일 페이지 없이 TBD 카드만 유지
+  // Projects 3×3: keep TBD cards only, with no detail pages
   const n = 9;
   document.getElementById('projGrid').innerHTML = Array.from({ length: n }, (_, i) => {
     const no = String(i + 1).padStart(2, '0');
