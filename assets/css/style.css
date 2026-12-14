@@ -18,16 +18,16 @@ LAYOUT  : nav → hero → about → skills (3-col) → projects 3×3 (TBD) → 
   --ink:#e6edf3;--muted:#9fb0c0;--accent:#4fd1c5;--accent-2:#7fe3d6;--on-accent:#0b0f14;
   --scrim:linear-gradient(90deg,rgba(11,15,20,.95) 0%,rgba(11,15,20,.86) 55%,rgba(11,15,20,.4) 100%);
 }
-/* 반응형 타입·간격 토큰 (320px → 1440px 사이에서 부드럽게 커짐) */
+/* Responsive type and spacing tokens (scale smoothly between 320px and 1440px) */
 :root{
-  --fs-xs:clamp(11px,calc(10.4px + .18vw),12px);   /* 태그, 카드 라벨 */
-  --fs-sm:clamp(12px,calc(11.4px + .18vw),13px);   /* 섹션 라벨, 각주 */
-  --fs-ui:clamp(14px,calc(13.4px + .18vw),15px);   /* 메뉴, 버튼 */
-  --fs-card:clamp(14px,calc(13.4px + .18vw),15.5px);/* 카드 본문 */
-  --fs-body:clamp(16px,calc(15.1px + .28vw),18px); /* 본문, 소개 */
-  --fs-h3:clamp(17px,calc(16.4px + .18vw),20px);   /* 카드 제목 */
-  --sp-card:clamp(18px,1.6vw,24px);                /* 카드 안쪽 여백 */
-  --sp-gap:clamp(12px,1.6vw,20px);                 /* 카드 사이 간격 */
+  --fs-xs:clamp(11px,calc(10.4px + .18vw),12px);   /* Tags, card labels */
+  --fs-sm:clamp(12px,calc(11.4px + .18vw),13px);   /* Section labels, footnotes */
+  --fs-ui:clamp(14px,calc(13.4px + .18vw),15px);   /* Menu, buttons */
+  --fs-card:clamp(14px,calc(13.4px + .18vw),15.5px);/* Card body */
+  --fs-body:clamp(16px,calc(15.1px + .28vw),18px); /* Body text, intro */
+  --fs-h3:clamp(17px,calc(16.4px + .18vw),20px);   /* Card titles */
+  --sp-card:clamp(18px,1.6vw,24px);                /* Card padding */
+  --sp-gap:clamp(12px,1.6vw,20px);                 /* Gap between cards */
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -50,7 +50,7 @@ h1,h2,h3{font-family:"Space Grotesk","Noto Sans KR",sans-serif;letter-spacing:-.
 .toggle{min-height:40px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:14px "Noto Sans KR",sans-serif;cursor:pointer}
 
 /* hero */
-/* 사진 비율(2030×1178)을 그대로 따라가서 위·아래가 잘리지 않게 함 */
+/* Follow the photo aspect ratio (2030×1178) so the top and bottom are not cropped */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--code);display:grid;aspect-ratio:2030/1178}
 .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero::before{content:"";position:absolute;inset:0;background:var(--scrim);z-index:1}
@@ -113,18 +113,18 @@ section.band{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
 
 @media (max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:92px minmax(0,1fr)}.hero::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,transparent),var(--bg) 92%)}}
-/* 좁은 화면: 사진을 위에 원본 비율로 통째로 보여주고 글은 그 아래로 */
+/* Narrow screens: show the whole photo at its original ratio on top, with text below it */
 @media (max-width:760px){
   .hero{display:block;aspect-ratio:auto}
   .hero-photo{position:static;display:block;height:auto}
   .hero::before,.hero::after{display:none}
   .hero .wrap{padding-block:32px 48px}
 }
-/* 태블릿: 사진 높이가 낮아지므로 여백을 줄여 글이 사진 안에 들어가게 */
+/* Tablets: the photo gets shorter, so reduce padding to keep the text inside the photo */
 @media (max-width:1024px) and (min-width:761px){
   .hero .wrap{padding-block:36px;gap:14px}
 }
-/* 휴대폰: 메뉴가 여러 줄로 접히므로 고정 해제 + 한 줄 가로 스크롤 */
+/* Phones: the menu would wrap onto several lines, so unpin it and use a single horizontally scrolling row */
 @media (max-width:600px){
   .nav{position:static}
   .nav .wrap{min-height:0;padding-block:10px}
@@ -134,7 +134,7 @@ section.band{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
   .nav .wrap{position:relative}
   .toggle{position:absolute;top:6px;right:max(4vw,16px)}
 }
-/* 반응형 타입·간격 적용 */
+/* Apply responsive type and spacing */
 body{font-size:var(--fs-body)}
 .brand{font-size:clamp(17px,calc(16.4px + .18vw),19px)}
 .links a,.toggle,.btn{font-size:var(--fs-ui)}
