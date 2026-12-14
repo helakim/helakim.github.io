@@ -1,0 +1,151 @@
+/*
+VOICE   : quiet engineering portfolio, dark-first (al-folio Dark Tech)
+IDEA    : a LiDAR viewer — ink ground, point-grid texture, one cyan signal
+PICTURE : the original hero photo, full-bleed under an ink scrim
+COLOUR  : ink #0B0F14, card #0F151C, line #1E2A36, cyan #4FD1C5 (light: #0F8F84)
+TYPE    : Space Grotesk titles, Noto Sans KR body, JetBrains Mono labels
+LAYOUT  : nav → hero → about → skills (3-col) → projects 3×3 (TBD) → contact
+*/
+:root{
+  color-scheme:light dark;
+  --bg:#ffffff;--card:#f6f8fa;--code:#f1f4f7;--line:#dde3ea;--chip:#cdd6df;
+  --ink:#101418;--muted:#56636f;--accent:#0f8f84;--accent-2:#0b6f66;--on-accent:#ffffff;
+  --scrim:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 55%,rgba(255,255,255,.4) 100%);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0b0f14;--card:#0f151c;--code:#111821;--line:#1e2a36;--chip:#2a3b4d;
+  --ink:#e6edf3;--muted:#9fb0c0;--accent:#4fd1c5;--accent-2:#7fe3d6;--on-accent:#0b0f14;
+  --scrim:linear-gradient(90deg,rgba(11,15,20,.95) 0%,rgba(11,15,20,.86) 55%,rgba(11,15,20,.4) 100%);
+}
+/* 반응형 타입·간격 토큰 (320px → 1440px 사이에서 부드럽게 커짐) */
+:root{
+  --fs-xs:clamp(11px,calc(10.4px + .18vw),12px);   /* 태그, 카드 라벨 */
+  --fs-sm:clamp(12px,calc(11.4px + .18vw),13px);   /* 섹션 라벨, 각주 */
+  --fs-ui:clamp(14px,calc(13.4px + .18vw),15px);   /* 메뉴, 버튼 */
+  --fs-card:clamp(14px,calc(13.4px + .18vw),15.5px);/* 카드 본문 */
+  --fs-body:clamp(16px,calc(15.1px + .28vw),18px); /* 본문, 소개 */
+  --fs-h3:clamp(17px,calc(16.4px + .18vw),20px);   /* 카드 제목 */
+  --sp-card:clamp(18px,1.6vw,24px);                /* 카드 안쪽 여백 */
+  --sp-gap:clamp(12px,1.6vw,20px);                 /* 카드 사이 간격 */
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans KR",sans-serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;min-height:64px}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;color:var(--ink)}
+.brand span{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.links a{color:var(--muted);font-size:15px;padding:10px 0}
+.links a:hover{color:var(--ink)}
+.toggle{min-height:40px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:14px "Noto Sans KR",sans-serif;cursor:pointer}
+
+/* hero */
+/* 사진 비율(2030×1178)을 그대로 따라가서 위·아래가 잘리지 않게 함 */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--code);display:grid;aspect-ratio:2030/1178}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero::before{content:"";position:absolute;inset:0;background:var(--scrim);z-index:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;opacity:.55;background-image:radial-gradient(circle at 1px 1px,var(--chip) 1px,transparent 1.5px);background-size:14px 14px;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%);mask-image:linear-gradient(90deg,transparent 35%,#000 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-block:72px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.08em;color:var(--accent);margin:0}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02;font-weight:700}
+.hero .sub{margin:0;font-size:clamp(18px,2.2vw,22px);color:var(--muted)}
+.hero .lede{margin:0;max-width:560px;font-size:17px;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:color-mix(in srgb,var(--bg) 60%,transparent);font-size:15px}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.btn.primary:hover{background:var(--accent-2);color:var(--on-accent)}
+.btn svg{width:18px;height:18px}
+.photo-note{position:absolute;right:16px;bottom:14px;z-index:2;font:12px "JetBrains Mono",monospace;color:var(--muted);display:none}
+.hero.noimg .photo-note{display:block}
+
+/* sections */
+section.band{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+.head{margin-bottom:32px}
+.head h2{font-size:clamp(30px,4vw,40px);font-weight:700;margin-top:4px}
+.head p{margin:10px 0 0;color:var(--muted);max-width:640px}
+
+/* about */
+.about{max-width:760px}
+.about p{margin:0 0 14px;font-size:17px}
+.facts{margin:0;display:grid;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 18px;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{font:12px/1.9 "JetBrains Mono",monospace;color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.chips li{font:12px "JetBrains Mono",monospace;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+
+/* skills */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s ease}
+.skill:hover{border-color:var(--accent)}
+.skill .top{display:flex;align-items:center;gap:12px}
+.badge{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--code);display:grid;place-items:center;font:500 13px "JetBrains Mono",monospace;color:var(--accent)}
+.skill h3{font-size:20px;font-weight:700}
+.skill .kind{font:12px "JetBrains Mono",monospace;color:var(--muted)}
+.skill p{margin:0;color:var(--muted);font-size:15px}
+
+/* projects */
+.proj{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;background-color:var(--code);background-image:radial-gradient(circle at 1px 1px,var(--chip) 1px,transparent 1.5px);background-size:14px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font:12px "JetBrains Mono",monospace;color:var(--muted)}
+.proj .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.proj h3{font-size:18px;font-weight:700}
+.proj p{margin:0;color:var(--muted);font-size:14px}
+.tbd{font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 8px}
+
+/* contact */
+.contact{padding:56px 0 40px}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.contact h2{font-size:clamp(26px,3.5vw,34px);font-weight:700}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:16px}
+.foot{padding:20px 0 36px;color:var(--muted);font-size:13px}
+
+@media (max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:92px minmax(0,1fr)}.hero::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,transparent),var(--bg) 92%)}}
+/* 좁은 화면: 사진을 위에 원본 비율로 통째로 보여주고 글은 그 아래로 */
+@media (max-width:760px){
+  .hero{display:block;aspect-ratio:auto}
+  .hero-photo{position:static;display:block;height:auto}
+  .hero::before,.hero::after{display:none}
+  .hero .wrap{padding-block:32px 48px}
+}
+/* 태블릿: 사진 높이가 낮아지므로 여백을 줄여 글이 사진 안에 들어가게 */
+@media (max-width:1024px) and (min-width:761px){
+  .hero .wrap{padding-block:36px;gap:14px}
+}
+/* 휴대폰: 메뉴가 여러 줄로 접히므로 고정 해제 + 한 줄 가로 스크롤 */
+@media (max-width:600px){
+  .nav{position:static}
+  .nav .wrap{min-height:0;padding-block:10px}
+  .links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;scrollbar-width:none}
+  .links::-webkit-scrollbar{display:none}
+  .links a{flex:none}
+  .nav .wrap{position:relative}
+  .toggle{position:absolute;top:6px;right:max(4vw,16px)}
+}
+/* 반응형 타입·간격 적용 */
+body{font-size:var(--fs-body)}
+.brand{font-size:clamp(17px,calc(16.4px + .18vw),19px)}
+.links a,.toggle,.btn{font-size:var(--fs-ui)}
+.eyebrow,.foot,.thumb{font-size:var(--fs-sm)}
+.hero .lede,.about p{font-size:var(--fs-body)}
+.chips li,.skill .kind,.tbd{font-size:var(--fs-xs)}
+.grid3{gap:var(--sp-gap)}
+.skill{padding:var(--sp-card)}
+.skill h3{font-size:var(--fs-h3)}
+.skill p{font-size:var(--fs-card)}
+.proj .body{padding:calc(var(--sp-card) - 4px) var(--sp-card) var(--sp-card)}
+.proj h3{font-size:calc(var(--fs-h3) - 2px)}
+.proj p{font-size:calc(var(--fs-card) - 1px)}
+.contact .row{font-size:var(--fs-ui)}
