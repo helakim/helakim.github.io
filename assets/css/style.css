@@ -79,6 +79,11 @@ section.band{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
 /* About background canvas (outline colour: --about-line); the scrim keeps the text column readable */
 #about{position:relative;overflow:hidden;isolation:isolate;--about-line:oklch(55.97% .163 69.97)}
 :root[data-theme=dark] #about{--about-line:#FFA828}
+#about .about-hud{position:absolute;z-index:-3;pointer-events:none;overflow:visible}
+#about .about-hud .hud-dots{fill:var(--about-line);opacity:.4}
+#about .about-hud .hud-rings{stroke:var(--line);stroke-width:.35}
+#about .about-hud .hud-ticks{stroke:var(--about-line);stroke-width:.5;opacity:.45}
+#about .about-hud .hud-sweep{fill:color-mix(in srgb,var(--ink) 9%,transparent)}
 #about .about-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block}
 #about::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 50%,transparent 85%)}

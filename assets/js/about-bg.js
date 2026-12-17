@@ -2,6 +2,7 @@
 // The parts start packed into a sphere, burst into a spinning ring, then reassemble, on a loop.
 // They are drawn as outlines only: an ID-colour pass feeds a screen-space edge pass,
 // so the section background shows through and only the edges are painted.
+// A circular HUD frame (about-hud.js) is drawn around the burst.
 // Libraries load when About nears the viewport, and rendering stops while it is off screen.
 const section = document.getElementById('about');
 const canvas = section && section.querySelector('.about-bg');
@@ -18,14 +19,18 @@ if (canvas) {
 const COUNT = 360;        // Number of parts.
 const SIZE = 2.85;        // Base size of one part.
 const COPIES = 3;         // Each shape exists in 3 colour variants.
-const LINE_PX = 0.8;      // Outline thickness in CSS pixels.
+const LINE_PX = 0.55;     // Outline thickness in CSS pixels.
+const BURST_R = 28;       // Outer radius of the burst ring, in scene units.
 
 async function start() {
-  const [THREE, { createTimeline, animate, stagger, random, utils }, _adapter] = await Promise.all([
+  const [THREE, anime, _adapter, { createHud }] = await Promise.all([
     import('three'),
     import('animejs'),
     import('animejs/adapters/three'),
+    import('./about-hud.js'),
   ]);
+  const { createTimeline, animate, stagger, random, utils } = anime;
+  const hud = createHud(section.querySelector('.about-hud'), anime);
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
@@ -33,7 +38,7 @@ async function start() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 1, 1000);
-  const CAM = new THREE.Vector3(0, 30, 98);
+  const VIEW_DIR = new THREE.Vector3(0, Math.sin(0.38), Math.cos(0.38)); // About 22 degrees above the ring.
 
   // pose (scroll lean) > content (burst turn) > plane (random heading) > orbit (turns) > part > grow
   const pose = new THREE.Group();
@@ -166,20 +171,27 @@ async function start() {
     idTarget.setSize(Math.round(w * dpr), Math.round(h * dpr));
     edgeMat.uniforms.texel.value.set(LINE_PX / w, LINE_PX / h);
     camera.aspect = w / h;
-    // Narrow screens: pull back so the full ring fits the width.
-    camera.position.copy(CAM).multiplyScalar(Math.min(Math.max(1, 1.15 / camera.aspect), 2.6));
+    // The HUD frame sits right of the text on wide screens and centred on narrow ones;
+    // the camera distance makes the burst ring fill about two thirds of the frame.
+    const narrow = w < 720;
+    const R = narrow ? Math.min(w, h) * 0.46 : Math.min(h * 0.46, w * 0.25);
+    const cx = narrow ? w / 2 : Math.min(w * 0.72, w - R - 24);
+    hud.layout(cx, h / 2, R);
+    const dist = (BURST_R * h) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * R * 0.74);
+    camera.position.copy(VIEW_DIR).multiplyScalar(dist);
     camera.lookAt(0, 0, 0);
-    if (w < 720) camera.clearViewOffset();
-    else camera.setViewOffset(w, h, -w * 0.24, 0, w, h);
+    camera.near = dist / 10;
+    camera.far = dist * 10;
+    camera.setViewOffset(w, h, w / 2 - cx, 0, w, h);
     camera.updateProjectionMatrix();
     draw();
   };
   new ResizeObserver(resize).observe(section);
 
-  // Lean with scroll: face-on as About enters, upright as it leaves.
+  // Lean with scroll: face-on as About enters, settled once it is centred in the viewport.
   const lean = () => {
     const r = section.getBoundingClientRect(), vh = innerHeight;
-    const p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+    const p = Math.min(Math.max((vh - r.top) / ((vh + r.height) / 2), 0), 1);
     pose.rotation.x = (1 - p) * Math.PI / 2;
   };
   addEventListener('scroll', lean, { passive: true });
@@ -236,12 +248,14 @@ async function start() {
     growAnim && growAnim.pause();
     if (reduceMotion.matches) {
       tl.seek(0); // Static: the packed sphere.
+      hud.pause();
       utils.set(grows, { scale: 1 });
       renderer.setAnimationLoop(null);
       draw();
       return;
     }
     tl.play();
+    hud.play();
     growAnim = animate(grows, { scale: 1, duration: 450, ease: 'out(3)', delay: stagger([0, 400], { from: 'random', seed: 13 }) });
     renderer.setAnimationLoop(draw);
   };
@@ -249,7 +263,7 @@ async function start() {
     growAnim && growAnim.pause();
     growAnim = animate(grows, {
       scale: 0, duration: 250, ease: 'out(3)',
-      onComplete: () => { tl.pause(); renderer.setAnimationLoop(null); },
+      onComplete: () => { tl.pause(); hud.pause(); renderer.setAnimationLoop(null); },
     });
   };
   new IntersectionObserver(([e]) => (e.isIntersecting ? enter() : leave())).observe(section);
