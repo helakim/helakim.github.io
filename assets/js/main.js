@@ -16,9 +16,22 @@
   if (img.complete && img.naturalWidth === 0) markMissing(); else img.addEventListener('error', markMissing);
 
   // Projects 2×3. A card shows a looping muted video (video + poster) or an image (media), else a placeholder.
+  // desc and tags fall back to TBD when left out.
   const projects = [
-    { title: 'Project 01', video: 'assets/images/projects/project-01.mp4', poster: 'assets/images/projects/project-01.jpg' },
-    { title: 'Project 02', video: 'assets/images/projects/project-02.mp4', poster: 'assets/images/projects/project-02.jpg' },
+    {
+      title: 'Weather-Conditioned Driving World Model',
+      desc: 'Re-renders a real driving clip under rain, snow and fire while keeping the scene layout and vehicle motion, to create rare and adverse-condition data for AV 2.0.',
+      tags: ['World Model', 'Video Generation', 'Sim Data'],
+      video: 'assets/images/projects/project-01.mp4',
+      poster: 'assets/images/projects/project-01.jpg',
+    },
+    {
+      title: 'E2E Planning Trajectory Visualization',
+      desc: "Projects the ego vehicle's future trajectory onto front-camera frames from real-vehicle logs, used to build and check targets for end-to-end planning with VLM/VLA models.",
+      tags: ['E2E Planning', 'VLA', 'Real-Vehicle Data'],
+      video: 'assets/images/projects/project-02.mp4',
+      poster: 'assets/images/projects/project-02.jpg',
+    },
     { title: 'Project 03' },
     { title: 'Project 04' },
     { title: 'Project 05' },
@@ -37,8 +50,8 @@
       ${thumb}
       <div class="body">
         <h3>${p.title}</h3>
-        <p>TBD</p>
-        <div><span class="tbd">TBD</span></div>
+        <p>${p.desc || 'TBD'}</p>
+        <div class="tags">${(p.tags || ['TBD']).map((t) => `<span class="tbd">${t}</span>`).join('')}</div>
       </div>
     </article>`;
   }).join('');
