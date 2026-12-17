@@ -18,8 +18,8 @@
   // Projects 2×3. Set media to an image or GIF path to show it in the card;
   // a GIF plays on repeat when the file itself is saved with an infinite loop.
   const projects = [
-    { title: 'Project 01', media: 'assets/images/projects/project-01.webp' },
-    { title: 'Project 02', media: 'assets/images/projects/project-02.webp' },
+    { title: 'Project 01', media: 'assets/images/projects/project-01.gif' },
+    { title: 'Project 02', media: 'assets/images/projects/project-02.gif' },
     { title: 'Project 03' },
     { title: 'Project 04' },
     { title: 'Project 05' },
