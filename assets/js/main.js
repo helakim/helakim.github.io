@@ -1,4 +1,4 @@
-// theme toggle, hero image fallback, projects 2x3
+// theme toggle, hero image fallback, projects 2x3 with looping preview videos
 (() => {
   const root = document.documentElement;
   const btn = document.getElementById('themeBtn');
@@ -15,21 +15,24 @@
   const markMissing = () => { img.remove(); document.getElementById('home').classList.add('noimg'); };
   if (img.complete && img.naturalWidth === 0) markMissing(); else img.addEventListener('error', markMissing);
 
-  // Projects 2×3. Set media to an image or GIF path to show it in the card;
-  // a GIF plays on repeat when the file itself is saved with an infinite loop.
+  // Projects 2×3. A card shows a looping muted video (video + poster) or an image (media), else a placeholder.
   const projects = [
-    { title: 'Project 01', media: 'assets/images/projects/project-01.gif' },
-    { title: 'Project 02', media: 'assets/images/projects/project-02.gif' },
+    { title: 'Project 01', video: 'assets/images/projects/project-01.mp4', poster: 'assets/images/projects/project-01.jpg' },
+    { title: 'Project 02', video: 'assets/images/projects/project-02.mp4', poster: 'assets/images/projects/project-02.jpg' },
     { title: 'Project 03' },
     { title: 'Project 04' },
     { title: 'Project 05' },
     { title: 'Project 06' },
   ];
-  document.getElementById('projGrid').innerHTML = projects.map((p, i) => {
+  const grid = document.getElementById('projGrid');
+  grid.innerHTML = projects.map((p, i) => {
     const no = String(i + 1).padStart(2, '0');
-    const thumb = p.media
-      ? `<div class="thumb has-media"><img src="${p.media}" alt="${p.title} preview" loading="lazy" decoding="async"></div>`
-      : `<div class="thumb"><span>[thumbnail]</span><span>P-${no}</span></div>`;
+    let thumb = `<div class="thumb"><span>[thumbnail]</span><span>P-${no}</span></div>`;
+    if (p.video) {
+      thumb = `<div class="thumb has-media"><video src="${p.video}" poster="${p.poster || ''}" muted loop playsinline autoplay preload="none" aria-label="${p.title} preview"></video></div>`;
+    } else if (p.media) {
+      thumb = `<div class="thumb has-media"><img src="${p.media}" alt="${p.title} preview" loading="lazy" decoding="async"></div>`;
+    }
     return `<article class="proj">
       ${thumb}
       <div class="body">
@@ -39,4 +42,15 @@
       </div>
     </article>`;
   }).join('');
+
+  // Play preview videos only while they are on screen; with reduced motion, show the poster and controls instead.
+  const videos = grid.querySelectorAll('video');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    videos.forEach((v) => { v.autoplay = false; v.controls = true; v.pause(); });
+  } else {
+    const vio = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) v.play().catch(() => {}); else v.pause();
+    }), { rootMargin: '200px 0px' });
+    videos.forEach((v) => vio.observe(v));
+  }
 })();

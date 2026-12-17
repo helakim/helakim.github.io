@@ -33,7 +33,7 @@ python3 -m http.server 8000
 | Accent colours | `style.css` → `--accent`, `--accent-2` |
 | About paragraph · tags | `index.html` → `#about` |
 | Skills cards | `<article class="skill">` inside `#skills` in `index.html` |
-| Project cards (title, GIF/image) | `main.js` → `const projects = [...]`; media files in `assets/images/projects/` |
+| Project cards (title, video/image) | `main.js` → `const projects = [...]`; files in `assets/images/projects/` (looping MP4 + JPG poster) |
 | Default theme | `<html data-theme="dark">` on the first line of `index.html` |
 
 ## Deploying to GitHub Pages
