@@ -76,6 +76,12 @@ section.band{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
 .head p{margin:10px 0 0;color:var(--muted);max-width:640px}
 
 /* about */
+/* About background canvas; the scrim keeps the text column readable */
+#about{position:relative;overflow:hidden;isolation:isolate}
+#about .about-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block}
+#about::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 50%,transparent 85%)}
+@media (max-width:720px){#about::before{background:color-mix(in srgb,var(--bg) 72%,transparent)}}
 .about{max-width:760px}
 .about p{margin:0 0 14px;font-size:17px}
 .facts{margin:0;display:grid;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
