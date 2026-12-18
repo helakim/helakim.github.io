@@ -20,7 +20,7 @@
   const projects = [
     {
       title: 'Real-Time VLA Inference on Edge Devices',
-      desc: 'Deploys an end-to-end VLA driving model on an edge device for real-time inference, using quantization, CUDA graph capture and kernel-level optimization, while keeping its trajectory predictions and driving reasoning on track with ground truth.',
+      desc: "Deploys an end-to-end VLA driving model on an edge device for real-time inference, using quantization, CUDA graph capture and kernel-level optimization. The clip compares the model's inferred trajectory with the ground truth (GT).",
       tags: ['Edge Inference', 'Quantization', 'CUDA Graph'],
       video: 'assets/images/projects/edge-inference.mp4',
       poster: 'assets/images/projects/edge-inference.jpg',
