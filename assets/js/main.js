@@ -16,8 +16,16 @@
   if (img.complete && img.naturalWidth === 0) markMissing(); else img.addEventListener('error', markMissing);
 
   // Projects 2×3. A card shows a looping muted video (video + poster) or an image (media), else a placeholder.
-  // desc and tags fall back to TBD when left out.
+  // desc and tags fall back to TBD when left out; fit: 'contain' shows wide media whole instead of cropping it.
   const projects = [
+    {
+      title: 'Real-Time VLA Inference on Edge Devices',
+      desc: "Deploys an end-to-end VLA driving model on an edge device for real-time inference, using quantization, CUDA graph capture and kernel-level optimization. The clip compares the model's inferred trajectory with the ground truth (GT).",
+      tags: ['Edge Inference', 'Quantization', 'CUDA Graph'],
+      video: 'assets/images/projects/edge-inference.mp4',
+      poster: 'assets/images/projects/edge-inference.jpg',
+      fit: 'contain', // Wide 1024×380 clip: show it whole instead of cropping.
+    },
     {
       title: 'Weather-Conditioned Driving World Model',
       desc: 'Re-renders a real driving clip under rain, snow and fire while keeping the scene layout and vehicle motion, to create rare and adverse-condition data for AV 2.0.',
@@ -32,7 +40,6 @@
       video: 'assets/images/projects/project-02.mp4',
       poster: 'assets/images/projects/project-02.jpg',
     },
-    { title: 'Project 03' },
     { title: 'Project 04' },
     { title: 'Project 05' },
     { title: 'Project 06' },
@@ -42,7 +49,7 @@
     const no = String(i + 1).padStart(2, '0');
     let thumb = `<div class="thumb"><span>[thumbnail]</span><span>P-${no}</span></div>`;
     if (p.video) {
-      thumb = `<div class="thumb has-media"><video src="${p.video}" poster="${p.poster || ''}" muted loop playsinline autoplay preload="none" aria-label="${p.title} preview"></video></div>`;
+      thumb = `<div class="thumb has-media${p.fit === 'contain' ? ' fit-contain' : ''}"><video src="${p.video}" poster="${p.poster || ''}" muted loop playsinline autoplay preload="none" aria-label="${p.title} preview"></video></div>`;
     } else if (p.media) {
       thumb = `<div class="thumb has-media"><img src="${p.media}" alt="${p.title} preview" loading="lazy" decoding="async"></div>`;
     }
