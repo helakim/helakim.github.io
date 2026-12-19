@@ -55,7 +55,14 @@
       video: 'assets/images/projects/project-02.mp4',
       poster: 'assets/images/projects/project-02.jpg',
     },
-    { title: 'Project 06' },
+    {
+      title: 'E2E Planning from LiDAR Perception and HD Maps',
+      desc: 'Plans the ego trajectory end to end from LiDAR perception outputs (3D boxes of tracked vehicles and pedestrians) fused with vectorized HD-map lanes, route and crosswalk polygons in BEV, validated across four urban intersection scenarios.',
+      tags: ['LiDAR Perception', 'HD Map', 'E2E Planning'],
+      video: 'assets/images/projects/lidar-hdmap-planning.mp4',
+      poster: 'assets/images/projects/lidar-hdmap-planning.jpg',
+      fit: 'contain',
+    },
   ];
   const grid = document.getElementById('projGrid');
   grid.innerHTML = projects.map((p, i) => {
