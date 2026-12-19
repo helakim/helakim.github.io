@@ -40,8 +40,21 @@
       video: 'assets/images/projects/project-02.mp4',
       poster: 'assets/images/projects/project-02.jpg',
     },
-    { title: 'Project 04' },
-    { title: 'Project 05' },
+    {
+      title: 'Attention Query Visualization for E2E Path Planning',
+      desc: "Projects the planner's attention queries onto the BEV map as a heatmap during closed-loop driving, showing which agents, lanes and intersection regions the end-to-end path-planning model attends to while it generates each trajectory.",
+      tags: ['Interpretability', 'Attention Map', 'Closed-Loop'],
+      video: 'assets/images/projects/attention-query.mp4',
+      poster: 'assets/images/projects/attention-query.jpg',
+      fit: 'contain', // Square 4-panel clip: keep the heatmap panel in view.
+    },
+    {
+      title: 'Real-Time 3D Gaussian Splatting Reconstruction',
+      desc: 'Incrementally reconstructs the driving scene as 3D Gaussian splats in real time from multi-camera video, accumulating confidence-filtered geometry frame by frame along the ego trajectory into a dense, photorealistic 3D map.',
+      tags: ['3D Gaussian Splatting', 'Scene Reconstruction', 'Real-Time'],
+      video: 'assets/images/projects/gaussian-splat.mp4',
+      poster: 'assets/images/projects/gaussian-splat.jpg',
+    },
     { title: 'Project 06' },
   ];
   const grid = document.getElementById('projGrid');
