@@ -48,7 +48,13 @@
       poster: 'assets/images/projects/attention-query.jpg',
       fit: 'contain', // Square 4-panel clip: keep the heatmap panel in view.
     },
-    { title: 'Project 05' },
+    {
+      title: 'Real-Time 3D Gaussian Splatting Reconstruction',
+      desc: 'Incrementally reconstructs the driving scene as 3D Gaussian splats in real time from multi-camera video, accumulating confidence-filtered geometry frame by frame along the ego trajectory into a dense, photorealistic 3D map.',
+      tags: ['3D Gaussian Splatting', 'Scene Reconstruction', 'Real-Time'],
+      video: 'assets/images/projects/gaussian-splat.mp4',
+      poster: 'assets/images/projects/gaussian-splat.jpg',
+    },
     { title: 'Project 06' },
   ];
   const grid = document.getElementById('projGrid');
