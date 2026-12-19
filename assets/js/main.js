@@ -40,7 +40,14 @@
       video: 'assets/images/projects/project-02.mp4',
       poster: 'assets/images/projects/project-02.jpg',
     },
-    { title: 'Project 04' },
+    {
+      title: 'Attention Query Visualization for E2E Path Planning',
+      desc: "Projects the planner's attention queries onto the BEV map as a heatmap during closed-loop driving, showing which agents, lanes and intersection regions the end-to-end path-planning model attends to while it generates each trajectory.",
+      tags: ['Interpretability', 'Attention Map', 'Closed-Loop'],
+      video: 'assets/images/projects/attention-query.mp4',
+      poster: 'assets/images/projects/attention-query.jpg',
+      fit: 'contain', // Square 4-panel clip: keep the heatmap panel in view.
+    },
     { title: 'Project 05' },
     { title: 'Project 06' },
   ];

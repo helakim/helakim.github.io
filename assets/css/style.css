@@ -112,8 +112,9 @@ section.band{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
 .proj{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
 .thumb{aspect-ratio:16/9;background-color:var(--code);background-image:radial-gradient(circle at 1px 1px,var(--chip) 1px,transparent 1.5px);background-size:14px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font:12px "JetBrains Mono",monospace;color:var(--muted)}
 .thumb{aspect-ratio:16/10}
-.thumb.has-media{padding:0;display:block;background:#000}
-.thumb.has-media img,.thumb.has-media video{display:block;width:100%;height:100%;object-fit:cover}
+/* Media is positioned inside the 16:10 box so its own size (e.g. a square clip) cannot stretch the card */
+.thumb.has-media{padding:0;display:block;position:relative;overflow:hidden;background:#000}
+.thumb.has-media img,.thumb.has-media video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .thumb.has-media.fit-contain img,.thumb.has-media.fit-contain video{object-fit:contain}
 .proj .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
 .proj h3{font-size:18px;font-weight:700}
